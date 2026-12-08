@@ -117,6 +117,17 @@ const Certifications = () => {
       imageUrl: "/certification/surjan.jpg",
       link: "#",
     },
+    {
+      id: 11,
+      status: "Completed",
+      provider: "Amazon Web Services (AWS)",
+      title: "AWS re/Start Graduate",
+      description:
+        "Successfully completed the AWS re/Start program, a workforce development training program designed to build foundational cloud computing skills. Gained hands-on knowledge of AWS cloud services, Linux, networking, Python programming, databases, security, and cloud infrastructure. Developed practical skills in cloud computing concepts, AWS services, troubleshooting, and deployment fundamentals.",
+      date: "2026",
+      imageUrl: "/certification/AWS-restart.jpg",
+      link: "#",
+    },
   ];
 
   return (

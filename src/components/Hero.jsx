@@ -27,7 +27,7 @@ const Hero = () => {
               }}
             >
               <span className="block">Backend Engineer.</span>
-              <span className="block">Full-Stack Developer.</span>
+              <span className="block">AI-Integrated App Builder.</span>
               <span className="text-[#b8502e] block mt-2">Problem Solver.</span>
             </h1>
 

@@ -1,6 +1,80 @@
 import { useEffect, useState } from "react";
 
 // --- DATA FOR YOUR PROJECTS ---
+
+const autoJobApplySteps = [
+  {
+    id: 1,
+    icon: "🤖",
+    shortName: "AI",
+    badge: "AI Automation",
+    title: "AI-Tailored Application Payload",
+    desc: "Used AI to analyze a job post and generate a tailored application payload: matching role template, resume summary, 5-6 relevant skill lines, email subject and a short application email, so each application is customized without rewriting everything by hand.",
+    tags: ["AI", "LLM", "Prompt Engineering", "JSON"],
+    imageSrc: "aiJob/i1.png",
+  },
+  {
+    id: 2,
+    icon: "🔌",
+    shortName: "API",
+    badge: "REST API",
+    title: "Spring Boot Resume Generation API",
+    desc: "Built a Spring Boot REST endpoint (POST /api/resume/generate) that accepts a structured ResumeRequest with role, location, summary, skills, recipient, subject and body, and runs resume generation and email delivery in a single call.",
+    tags: ["Spring Boot", "REST API", "Java", "DTO"],
+    imageSrc: "aiJob/i2.png",
+  },
+  {
+    id: 3,
+    icon: "📄",
+    shortName: "Templates",
+    badge: "Templating",
+    title: "Role-Based Raw DOCX Templates",
+    desc: "Designed role-specific Word templates (Java, AI, DevOps, MERN) with placeholders such as {{LOCATION}}, {{SUMMARY}} and {{SKILLS}}. Projects and layout stay fixed per role, so only the content that needs tailoring changes.",
+    tags: ["DOCX", "Templates", "Placeholders"],
+    imageSrc: "aiJob/i3.png",
+  },
+  {
+    id: 4,
+    icon: "🧾",
+    shortName: "POI",
+    badge: "Document Engine",
+    title: "Automated Resume Generation with Apache POI",
+    desc: "Used Apache POI (XWPF) to open the raw DOCX template, replace placeholders and expand each skills entry into its own bullet line while keeping the original fonts, spacing and one-page layout.",
+    tags: ["Apache POI", "XWPF", "Java"],
+    imageSrc: "aiJob/i4.png",
+  },
+  {
+    id: 5,
+    icon: "📑",
+    shortName: "PDF",
+    badge: "File Conversion",
+    title: "DOCX to PDF Conversion",
+    desc: "Converted the generated DOCX into a print-ready PDF using LibreOffice, with the file named per application, so the resume looks identical on every device and in every recruiter's inbox.",
+    tags: ["LibreOffice", "PDF", "Automation"],
+    imageSrc: "aiJob/mail1.png",
+  },
+  {
+    id: 6,
+    icon: "✉️",
+    shortName: "Email",
+    badge: "Email Automation",
+    title: "Automated Email Delivery",
+    desc: "Implemented an EmailService with Spring's JavaMailSender that sends a multipart HTML and plain-text email with the PDF resume attached and a professional signature containing portfolio, GitHub and contact details.",
+    tags: ["JavaMailSender", "SMTP", "HTML Email"],
+    imageSrc: "aiJob/mail.png",
+  },
+  {
+    id: 7,
+    icon: "🖥️",
+    shortName: "Console",
+    badge: "Web Dashboard",
+    title: "Web Console for Multi-Job Applying",
+    desc: "Built a lightweight HTML, CSS and JavaScript console served by the same Spring Boot app, to submit applications from the browser, see the exact API response, and apply to multiple jobs at the same time without Postman.",
+    tags: ["HTML", "JavaScript", "Fetch API", "Productivity"],
+    imageSrc: "aiJob/i1.png",
+  },
+];
+
 const smartParkingSteps = [
   {
     id: 1,
@@ -253,6 +327,11 @@ const projectConfig = {
     description:
       "Developed a comprehensive AI-powered quiz application featuring quiz exploration, detailed assessment guidelines, immersive full-screen exam mode, integrated calculator support, and secure tab-switch detection that automatically exits assessments to maintain integrity, delivering an engaging, focused, and reliable testing experience.",
   },
+  autoJobApply: {
+    title: "AI Automated Job Apply System",
+    description:
+      "Spring Boot automation that turns an AI-tailored request into a role-specific resume using Apache POI on raw DOCX templates, converts it to PDF, and emails it to recruiters, with a web console to apply to multiple jobs at once.",
+  },
 };
 // ... KEEP YOUR DATA ARRAYS AND CONFIG AT THE TOP (smartParkingSteps, coldStorageSteps, projectConfig) ...
 
@@ -261,13 +340,16 @@ const SingleProjectView = ({ projectKey, steps, info }) => {
   const [activeStepId, setActiveStepId] = useState(1);
   const totalSteps = steps.length;
   const activeStep = steps.find((s) => s.id === activeStepId);
-
+  const [isPaused, setIsPaused] = useState(false);
   useEffect(() => {
+    if (isPaused) return;
+
     const interval = setInterval(() => {
       setActiveStepId((prev) => (prev === totalSteps ? 1 : prev + 1));
     }, 3000);
+
     return () => clearInterval(interval);
-  }, [totalSteps]);
+  }, [totalSteps, isPaused]);
 
   const handleNext = () => {
     if (activeStepId < totalSteps) setActiveStepId(activeStepId + 1);
@@ -486,7 +568,19 @@ const SingleProjectView = ({ projectKey, steps, info }) => {
               >
                 ← Previous
               </button>
-
+              <button
+                onClick={() => setIsPaused((prev) => !prev)}
+                className="font-mono border border-hair transition-colors duration-150"
+                style={{
+                  fontSize: "13px",
+                  background: "none",
+                  padding: "8px 16px",
+                  color: "var(--fg)",
+                  cursor: "pointer",
+                }}
+              >
+                {isPaused ? "▶ Resume" : "⏸ Pause"}
+              </button>
               <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted">
                 {activeStepId} / {totalSteps}
               </span>
@@ -524,16 +618,15 @@ const ProjectWalkthrough = () => {
     "parking",
     "coldStorage",
     "aiIntegrQuiz",
+    "aiJobApply",
   ]);
 
   const handleProjectSwitch = (topProject) => {
-    if (topProject === "parking") {
-      setProjectOrder(["parking", "coldStorage", "aiIntegrQuiz"]);
-    } else if (topProject === "coldStorage") {
-      setProjectOrder(["coldStorage", "parking", "aiIntegrQuiz"]);
-    } else if (topProject === "aiIntegrQuiz") {
-      setProjectOrder(["aiIntegrQuiz", "parking", "coldStorage"]);
-    }
+    const remainingProjects = projectOrder.filter(
+      (project) => project !== topProject,
+    );
+
+    setProjectOrder([topProject, ...remainingProjects]);
 
     window.scrollTo({
       top: document.getElementById("project-section")?.offsetTop,
@@ -545,6 +638,10 @@ const ProjectWalkthrough = () => {
     parking: { steps: smartParkingSteps, info: projectConfig.parking },
     coldStorage: { steps: coldStorageSteps, info: projectConfig.coldStorage },
     aiIntegrQuiz: { steps: aiIntegratedQuiz, info: projectConfig.aiIntegrQuiz },
+    aiJobApply: {
+      steps: autoJobApplySteps,
+      info: projectConfig.autoJobApply,
+    },
   };
 
   return (
@@ -590,6 +687,18 @@ const ProjectWalkthrough = () => {
             }`}
           >
             AI : Integrated Quiz App{" "}
+          </button>
+          <span className="text-muted-2">/</span>
+
+          <button
+            onClick={() => handleProjectSwitch("aiJobApply")}
+            className={`font-mono font-bold text-[14px] tracking-[0.08em] uppercase transition-colors whitespace-nowrap ${
+              projectOrder[0] === "aiJobApply"
+                ? "text-accent"
+                : "text-muted hover:text-fg"
+            }`}
+          >
+            AI Automated Job Apply System
           </button>
         </div>
 

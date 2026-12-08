@@ -16,18 +16,18 @@ const coldStorageImg = [
   "cold storage/Screenshot_20260327_185120.jpg",
 ];
 const logItems = [
-  "designing scalable Spring Boot APIs",
-  "optimizing MongoDB queries",
+  "wiring Apache POI templates to PDF + email delivery",
+  "generating resumes from raw DOCX templates",
+  "sending applications through Spring Boot + JavaMailSender",
+  "containerizing apps with Docker",
   "grinding C++ DSA problems",
-  "integrating AI into applications",
-  "architecting system designs",
-  "building React user interfaces",
-  "developing Flutter mobile apps",
-  "debugging distributed services",
-  "engineering ESP32 communication protocols",
-  "exploring database internals",
-  "deploying full-stack applications",
-  "status: shipping features 🚀",
+  "building a Linux file & process monitor in C++17",
+  "integrating Ollama LLMs into the AI quiz app",
+  "designing Redis locks for concurrent bookings",
+  "preparing for AWS Cloud Practitioner (Jan 2027)",
+  "system design, one scalable API at a time",
+  "ParkEase, AgriPreserve and an AI quiz platform",
+  "open to Java, backend and AI engineer roles 🚀",
 ];
 const achievementsData = [
   {
@@ -120,7 +120,7 @@ export default function MyLearn() {
             Engineering.
           </p>
           <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted">
-            Updated Jun 2026
+            Updated Dec 2026
           </span>
         </div>
 
@@ -153,7 +153,7 @@ export default function MyLearn() {
               className="m-0 font-medium tracking-[-0.02em]"
               style={{ fontSize: "clamp(19px, 2vw, 24px)", lineHeight: 1.15 }}
             >
-              Mastering Full Stack & Problem Solving by Excelr Edtech
+              Mastering Full Stack & Problem Solving by AI 
             </h3>
             <p
               className="m-0 mt-4 text-sm text-muted"

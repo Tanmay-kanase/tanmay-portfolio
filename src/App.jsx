@@ -9,12 +9,14 @@ import Achievements from "./pages/Achievements";
 import Certifications from "./pages/Certifications";
 import Skills from "./pages/Skills";
 import Education from "./pages/Education";
+import Vlog from "./pages/Vlog";
 
 function App() {
   return (
     <>
       <Navbar />
       <Routes>
+        <Route path="/vlog" element={<Vlog />} />
         <Route path="/internship" element={<Internships />}></Route>
         <Route path="/projects" element={<ProjectWalkthrough />} />
         <Route path="/achievements" element={<Achievements />} />
